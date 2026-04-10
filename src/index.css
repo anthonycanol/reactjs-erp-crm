@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+  outline: none;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+}
+
+@theme {
+  --animate-fade-timeline: fadeTimeline 5s linear infinite;
+
+  @keyframes fadeTimeline {
+    0% {
+      opacity: 0;
+    }
+
+    /* Hidden */
+    10% {
+      opacity: 1;
+    }
+
+    /* Appear */
+    60% {
+      opacity: 1;
+    }
+
+    /* Stay visible */
+    80% {
+      opacity: 0;
+    }
+
+    /* Disappear */
+    100% {
+      opacity: 0;
+    }
+
+    /* Stay hidden */
+  }
+
+  --animate-old-tv: tv-flicker 5s linear infinite;
+
+  @keyframes tv-flicker {
+    0% {
+      opacity: 0;
+      filter: brightness(0) blur(2px);
+      transform: scale(0.95);
+    }
+
+    5% {
+      opacity: 1;
+      filter: brightness(1) blur(0px);
+      transform: scale(1);
+    }
+
+    10% {
+      opacity: 0.9;
+      filter: brightness(0.8) blur(1px);
+    }
+
+    15% {
+      opacity: 1;
+      filter: brightness(1.2) blur(0px);
+    }
+
+    80% {
+      opacity: 1;
+      filter: brightness(1);
+      transform: scale(1);
+    }
+
+    90% {
+      opacity: 0.5;
+      filter: brightness(0.5) blur(1px);
+      transform: scale(1.1);
+    }
+
+    100% {
+      opacity: 0;
+      filter: brightness(0) blur(4px);
+      transform: scale(0.8);
+    }
+  }
+
+  --animate-letter-path: letter-path 5s linear infinite;
+
+  @keyframes letter-path {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+
+    15% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    60% {
+      opacity: 1;
+    }
+
+    80% {
+      transform: translateX(99%);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+}
